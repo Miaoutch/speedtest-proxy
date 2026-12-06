@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Speedtest Proxy</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+  <h1>Speedtest Proxy <small>SOCKS5</small></h1>
+  <p class="hint">Un proxy par ligne : <code>hôte:port:utilisateur:motdepasse</code> (ou <code>hôte:port</code>)</p>
+  <textarea id="list" spellcheck="false" placeholder="gw.example.com:26045:user:password"></textarea>
+  <div class="bar">
+    <button id="run">Tester</button>
+    <label><input type="checkbox" id="quick"> Rapide (sans vitesse)</label>
+    <span id="status"></span>
+  </div>
+  <table>
+    <thead><tr><th>Proxy</th><th>État</th><th>IP sortie</th><th>Pays</th><th>Ping</th><th>↓ Débit</th><th>↑ Débit</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+</main>
+<script src="test.js"></script>
+</body>
+</html>
