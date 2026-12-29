@@ -6,10 +6,19 @@ const $ = (id) => document.getElementById(id);
 function parse(line) {
   const s = line.trim().replace(/^socks5h?:\/\//i, "");
   if (!s) return null;
-  const [host, port, user, ...rest] = s.split(":");
+  let [host, port, user, ...rest] = s.split(":");
+  let pass = rest.join(":");
+  // forme URL : utilisateur:motdepasse@hôte:port
+  const m = port && port.includes("@") && /^([^:]*):(.*)@([^:@]+):(\d+)\/?$/.exec(s);
+  if (m) [user, pass, host, port] = [decode(m[1]), decode(m[2]), m[3], m[4]];
   const p = parseInt(port, 10);
   if (!host || !(p > 0 && p < 65536)) return { raw: s, bad: true };
-  return { raw: s, host, port: p, user: user || "", pass: rest.join(":") };
+  return { raw: s, host, port: p, user: user || "", pass };
+}
+
+// Dans une URL, « @ » et « : » du mot de passe sont encodés (%40, %3A).
+function decode(v) {
+  try { return decodeURIComponent(v); } catch { return v; }
 }
 
 async function req(url, tag, opts = {}, timeout = TIMEOUT) {
