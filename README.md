@@ -3,6 +3,7 @@
 Teste des proxys SOCKS5 : état (OK/KO), IP de sortie, pays, ping, débit ↓/↑ (via speed.cloudflare.com).
 
 Format, un par ligne : `hôte:port:utilisateur:motdepasse` (ou `hôte:port`).
+La forme URL `socks5://utilisateur:motdepasse@hôte:port` est aussi acceptée ; un `:` ou un `@` dans le mot de passe s'y écrit `%3A` ou `%40`.
 
 ## Installation
 - **Temporaire** : `about:debugging#/runtime/this-firefox` → « Charger un module temporaire » → `manifest.json`.
